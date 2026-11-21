@@ -4,13 +4,15 @@
 
 
 #include "DistanceData.h"
+#include "Sensor.h"
 
 // put function declarations here:
 int myFunction(int, int);
 
 void setup() {
   // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  Serial.begin(115200);
+  
 
 }
 
@@ -32,8 +34,8 @@ void update_display(const DistanceData& data)
 
 //reads data from the sensor
 // set return type to DistanceData struct when made 
-DistanceData read_sensor()
-{
+//DistanceData read_sensor()
+//{
 //  poll for input from the sensor
 
 
@@ -42,7 +44,7 @@ DistanceData read_sensor()
 // return the input
 
 
-}
+//}
 
 // Smooths the input from the sensor 
 DistanceData filter_data()

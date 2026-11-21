@@ -9,32 +9,31 @@ Adafruit_VL53L0X sensor;    // creates a instance for comms with the sensor
 // init the sensor
 bool init_sensor()
 {
-    if (!sensor.begin())    //checks if the sensor was successful in init
-    {
-        return false;
-    }
+    if (!sensor.begin())  return false;  //checks if the sensor was successful in init
+        
+    //start continusly collecting measuremtn data
+    sensor.startRangeContinuous();
 
     return true;
 }
 
-DistanceData read_sensor()
+bool read_sensor(DistanceData& data)
 {
-    // creates a instnace of the measurment data struct from adafruit
-    VL53L0X_RangingMeasurementData_t measurement;
 
-    // asks for a measurment from the sensor storing in measurement struct
-    sensor.rangingTest(&measurement, false);        
 
-    // instance of my distance data struck for use
-    DistanceData data{};
-
-    //check validity of the measurment then stores the data
-    if (measurement.RangeStatus == 0)
+    //checks if the sensor completed a measurement otherwise return false    
+    if (!sensor.isRangeComplete())
     {
-        data.distanceMM = measurement.RangeMilliMeter;
-        data.distanceCM = data.distanceMM / 10.0f;
-        data.valid = true;
+        return false;
     }
+    // reads the sensore distance and stores in distcan var
+    uint16_t distance = sensor.readRange();
 
-    return data;
+
+    //store the data into DistanceDta struct
+    data.distanceMM = distance;
+    data.distanceCM = distance / 10.0f;
+    data.valid = true;
+
+    return true;
 }
