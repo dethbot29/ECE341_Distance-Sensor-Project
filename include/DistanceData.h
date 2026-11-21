@@ -5,7 +5,7 @@
 
 struct DistanceData
 {
-    uint16_t disanceMM = 0;
+    uint16_t distanceMM = 0;
     float distanceCM = 0.0f;
     bool valid = false;
 };
