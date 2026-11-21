@@ -17,6 +17,7 @@ bool init_sensor()
     return true;
 }
 
+// reads the sensor storing data into dereferenced distance data struct
 bool read_sensor(DistanceData& data)
 {
 
