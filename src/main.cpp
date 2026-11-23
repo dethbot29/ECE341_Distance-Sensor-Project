@@ -11,28 +11,40 @@
 // put function declarations here:
 int myFunction(int, int);
 
-Adafruit_SSD1306 display;
+//Adafruit_SSD1306 display;
 
+/*
 #if (SSD1306_LCDHEIGHT != 32)
  #error("Height incorrect, please fix Adafruit_SSD1306.h!");
 #endif
-
+*/
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
 
   init_sensor();
 
-  //
+  /*
   display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 
   display.setTextSize(4);
 
   display.setTextColor(WHITE);
+  */
 }
 
 void loop() {
   // put your main code here, to run repeatedly:
+  DistanceData data;
+
+  if (read_sensor(data))
+  {
+    Serial.print("Distance: ");
+    Serial.print(data.distanceCM);
+    Serial.println(" CM");
+  }
+
+  delay(200);
 }
 
 
@@ -42,6 +54,7 @@ void update_display(const DistanceData& data)
 {
 
   //clear the display
+  /*
   display.clearDisplay();
 
   display.setCursor(0,0);
@@ -49,7 +62,7 @@ void update_display(const DistanceData& data)
   display.print(data.distanceCM);
   display.print("CM");
   display.display();
-
+  */
 
 //  get output from the sensor
 
