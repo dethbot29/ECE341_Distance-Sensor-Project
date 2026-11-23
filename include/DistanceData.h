@@ -1,5 +1,5 @@
 #ifndef DISTANCE_DATA_H
-#define DISTACEN_DATA_H
+#define DISTANCE_DATA_H
 
 #include <Arduino.h>
 

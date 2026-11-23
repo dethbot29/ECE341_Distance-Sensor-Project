@@ -9,6 +9,7 @@ Adafruit_VL53L0X sensor;    // creates a instance for comms with the sensor
 // init the sensor
 bool init_sensor()
 {
+    Wire.begin();
     if (!sensor.begin())  return false;  //checks if the sensor was successful in init
         
     //start continusly collecting measuremtn data
@@ -30,6 +31,12 @@ bool read_sensor(DistanceData& data)
     // reads the sensore distance and stores in distcan var
     uint16_t distance = sensor.readRange();
 
+    //check for a out of range error
+    if (distance == 8190)
+    {
+        data.valid = false;
+        return false;
+    }
 
     //store the data into DistanceDta struct
     data.distanceMM = distance;

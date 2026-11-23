@@ -22,7 +22,11 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
 
-  init_sensor();
+  if (!init_sensor()) {
+    Serial.println("Failed to initialize sensor!");
+    while (1);
+  }
+  Serial.println("Sensor initialized successfully!");
 
   /*
   display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
@@ -67,8 +71,6 @@ void update_display(const DistanceData& data)
 //  get output from the sensor
 
 // display the data to the screen
-
-
 }
 
 //reads data from the sensor
@@ -86,16 +88,14 @@ void update_display(const DistanceData& data)
 //}
 
 // Smooths the input from the sensor 
-DistanceData filter_data()
-{
+//DistanceData filter_data(){}
 
-}
+  
+
 
 // sets a delay so the displayed data can be read before refreshing
-bool update()
-{
+//bool update(){}
 
-}
 
 
 /*
