@@ -5,6 +5,6 @@
 
 bool init_sensor();
 
-DistanceData read_sensor();
+bool read_sensor(DistanceData& data);
 
 #endif

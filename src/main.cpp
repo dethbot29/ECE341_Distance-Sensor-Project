@@ -9,7 +9,7 @@
 #include "Sensor.h"
 
 // put function declarations here:
-int myFunction(int, int);
+
 
 //Adafruit_SSD1306 display;
 
