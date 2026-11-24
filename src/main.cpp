@@ -2,7 +2,7 @@
 #include <Adafruit_VL53L0X.h>
 #include <Adafruit_SSD1306.h>
 #include <Adafruit_GFX.h>
-#include <wire.h>
+#include <Wire.h>
 
 
 #include "DistanceData.h"
@@ -10,6 +10,7 @@
 
 // put function declarations here:
 
+#define LED_PIN 25
 
 //Adafruit_SSD1306 display;
 
@@ -21,6 +22,8 @@
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
+
+   ledcAttach(LED_PIN, 5000, 8);
 
   if (!init_sensor()) {
     Serial.println("Failed to initialize sensor!");
@@ -45,10 +48,20 @@ void loop() {
   {
     Serial.print("Distance: ");
     Serial.print(data.distanceCM);
-    Serial.println(" CM");
-  }
+    Serial.println(" cm");
 
-  delay(200);
+
+    int brightness = map(data.distanceCM, 5, 50, 255, 0); // Map distance to brightness (0-200 cm to 255-0)
+
+    brightness = constrain(brightness, 0, 255); // Ensure brightness is within bounds
+
+    ledcWrite(LED_PIN, brightness); // Set LED brightness
+  }
+  else
+      ledcWrite(LED_PIN, 0);
+  
+
+  delay(50);
 }
 
 
