@@ -7,6 +7,7 @@
 
 #include "DistanceData.h"
 #include "Sensor.h"
+#include "Display.h"
 
 // put function declarations here:
 
@@ -23,21 +24,22 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
 
-   ledcAttach(LED_PIN, 5000, 8);
+  ledcAttach(LED_PIN, 5000, 8);
+
+  if(!init_display()) {
+    Serial.println("Failed to initialize display!");
+    while (1);
+  }
+  Serial.println("Display initialized successfully!");
 
   if (!init_sensor()) {
     Serial.println("Failed to initialize sensor!");
+    failed_sensor_conn_display();
     while (1);
   }
   Serial.println("Sensor initialized successfully!");
 
-  /*
-  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 
-  display.setTextSize(4);
-
-  display.setTextColor(WHITE);
-  */
 }
 
 void loop() {
@@ -50,7 +52,8 @@ void loop() {
     Serial.print(data.distanceCM);
     Serial.println(" cm");
 
-
+// LED brightness control based on distance. 
+//** used for testing on batter power without display.
     int brightness = map(data.distanceCM, 5, 50, 255, 0); // Map distance to brightness (0-200 cm to 255-0)
 
     brightness = constrain(brightness, 0, 255); // Ensure brightness is within bounds
@@ -66,25 +69,12 @@ void loop() {
 
 
 
-//Updates the display from the  smoothed sensor data
-void update_display(const DistanceData& data)
-{
 
-  //clear the display
-  /*
-  display.clearDisplay();
 
-  display.setCursor(0,0);
-
-  display.print(data.distanceCM);
-  display.print("CM");
-  display.display();
-  */
 
 //  get output from the sensor
 
 // display the data to the screen
-}
 
 //reads data from the sensor
 // set return type to DistanceData struct when made 

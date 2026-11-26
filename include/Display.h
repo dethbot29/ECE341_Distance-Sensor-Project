@@ -10,5 +10,5 @@ bool init_display();
 
 void update_display(const DistanceData& data);
 
-void failed_connection_display();
+void failed_sensor_conn_display();
 #endif
