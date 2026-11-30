@@ -9,11 +9,11 @@ Adafruit_VL53L0X sensor;    // creates a instance for comms with the sensor
 // init the sensor
 bool init_sensor()
 {
-    Wire.begin(21,22);
+    
     if (!sensor.begin())  return false;  //checks if the sensor was successful in init
         
     //start continusly collecting measuremtn data
-    sensor.startRangeContinuous();
+    sensor.startRangeContinuous(100); // 100ms interval for continuous measurements
 
     return true;
 }

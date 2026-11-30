@@ -13,6 +13,9 @@
 
 #define LED_PIN 25
 
+const unsigned long DISPLAY_REFRESH_RATE = 250; // 250 ms interval for display updates
+
+
 //Adafruit_SSD1306 display;
 
 /*
@@ -24,7 +27,9 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
 
-  ledcAttach(LED_PIN, 5000, 8);
+  Wire.begin(21,22);
+
+  //ledcAttach(LED_PIN, 5000, 8);
 
   if(!init_display()) {
     Serial.println("Failed to initialize display!");
@@ -44,7 +49,9 @@ void setup() {
 
 void loop() {
   // put your main code here, to run repeatedly:
-  DistanceData data;
+  static DistanceData data;
+
+  static unsigned long previousTime = 0;
 
   if (read_sensor(data))
   {
@@ -54,7 +61,8 @@ void loop() {
 
 // LED brightness control based on distance. 
 //** used for testing on batter power without display.
-    int brightness = map(data.distanceCM, 5, 50, 255, 0); // Map distance to brightness (0-200 cm to 255-0)
+/*   
+  int brightness = map(data.distanceCM, 5, 50, 255, 0); // Map distance to brightness (0-200 cm to 255-0)
 
     brightness = constrain(brightness, 0, 255); // Ensure brightness is within bounds
 
@@ -65,6 +73,16 @@ void loop() {
   
 
   delay(50);
+*/
+
+}
+
+if(millis() - previousTime >= DISPLAY_REFRESH_RATE) {
+  update_display(data);
+  previousTime = millis();
+}
+
+
 }
 
 
