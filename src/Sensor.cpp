@@ -8,8 +8,7 @@ Adafruit_VL53L0X sensor;    // creates a instance for comms with the sensor
 
 // init the sensor
 bool init_sensor()
-{
-    
+{  
     if (!sensor.begin())  return false;  //checks if the sensor was successful in init
         
     //start continusly collecting measuremtn data
@@ -17,6 +16,7 @@ bool init_sensor()
 
     return true;
 }
+
 
 // reads the sensor storing data into dereferenced distance data struct
 bool read_sensor(DistanceData& data)

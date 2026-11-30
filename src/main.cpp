@@ -31,21 +31,22 @@ void setup() {
 
   //ledcAttach(LED_PIN, 5000, 8);
 
-  if(!init_display()) {
+  if(!init_display()) 
+  {
     Serial.println("Failed to initialize display!");
     while (1);
   }
   Serial.println("Display initialized successfully!");
 
-  if (!init_sensor()) {
+  if (!init_sensor()) 
+  {
     Serial.println("Failed to initialize sensor!");
     failed_sensor_conn_display();
     while (1);
   }
   Serial.println("Sensor initialized successfully!");
-
-
 }
+
 
 void loop() {
   // put your main code here, to run repeatedly:
@@ -58,6 +59,17 @@ void loop() {
     Serial.print("Distance: ");
     Serial.print(data.distanceCM);
     Serial.println(" cm");
+  }
+
+  if(millis() - previousTime >= DISPLAY_REFRESH_RATE) 
+  {
+    update_display(data);
+    previousTime = millis();
+  }
+}
+
+
+
 
 // LED brightness control based on distance. 
 //** used for testing on batter power without display.
@@ -73,55 +85,4 @@ void loop() {
   
 
   delay(50);
-*/
-
-}
-
-if(millis() - previousTime >= DISPLAY_REFRESH_RATE) {
-  update_display(data);
-  previousTime = millis();
-}
-
-
-}
-
-
-
-
-
-
-//  get output from the sensor
-
-// display the data to the screen
-
-//reads data from the sensor
-// set return type to DistanceData struct when made 
-//DistanceData read_sensor()
-//{
-//  poll for input from the sensor
-
-
-//  verify the input 
-
-// return the input
-
-
-//}
-
-// Smooths the input from the sensor 
-//DistanceData filter_data(){}
-
-  
-
-
-// sets a delay so the displayed data can be read before refreshing
-//bool update(){}
-
-
-
-/*
-**
-**
-**
-**
 */
