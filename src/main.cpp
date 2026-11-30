@@ -4,7 +4,6 @@
 #include <Adafruit_GFX.h>
 #include <Wire.h>
 
-
 #include "DistanceData.h"
 #include "Sensor.h"
 #include "Display.h"
@@ -15,40 +14,42 @@
 
 const unsigned long DISPLAY_REFRESH_RATE = 250; // 250 ms interval for display updates
 
-
-//Adafruit_SSD1306 display;
+// Adafruit_SSD1306 display;
 
 /*
 #if (SSD1306_LCDHEIGHT != 32)
  #error("Height incorrect, please fix Adafruit_SSD1306.h!");
 #endif
 */
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   Serial.begin(115200);
 
-  Wire.begin(21,22);
+  Wire.begin(21, 22);
 
-  //ledcAttach(LED_PIN, 5000, 8);
+  // ledcAttach(LED_PIN, 5000, 8);
 
-  if(!init_display()) 
+  if (!init_display())
   {
     Serial.println("Failed to initialize display!");
-    while (1);
+    while (1)
+      ;
   }
   Serial.println("Display initialized successfully!");
 
-  if (!init_sensor()) 
+  if (!init_sensor())
   {
     Serial.println("Failed to initialize sensor!");
     failed_sensor_conn_display();
-    while (1);
+    while (1)
+      ;
   }
   Serial.println("Sensor initialized successfully!");
 }
 
-
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
   static DistanceData data;
 
@@ -61,19 +62,16 @@ void loop() {
     Serial.println(" cm");
   }
 
-  if(millis() - previousTime >= DISPLAY_REFRESH_RATE) 
+  if (millis() - previousTime >= DISPLAY_REFRESH_RATE)
   {
     update_display(data);
     previousTime = millis();
   }
 }
 
-
-
-
-// LED brightness control based on distance. 
+// LED brightness control based on distance.
 //** used for testing on batter power without display.
-/*   
+/*
   int brightness = map(data.distanceCM, 5, 50, 255, 0); // Map distance to brightness (0-200 cm to 255-0)
 
     brightness = constrain(brightness, 0, 255); // Ensure brightness is within bounds
@@ -82,7 +80,7 @@ void loop() {
   }
   else
       ledcWrite(LED_PIN, 0);
-  
+
 
   delay(50);
 */
