@@ -3,8 +3,9 @@
 #include <Wire.h>
 #include "Display.h"
 #include "DistanceData.h"
+#include "Image.h"
 
-Adafruit_SSD1306 display;
+Adafruit_SSD1306 display(128, 64, &Wire, -1); // Create an instance of the display with width 128, height 64, using Wire library and no reset pin
 
 /*  Function: init_display
 **  Use: Initializes the OLED display.
@@ -47,5 +48,14 @@ void failed_sensor_conn_display()
     display.clearDisplay();
     display.setCursor(0, 0);
     display.print("Sensor CONN failed!");
+    display.display();
+}
+
+void display_image()
+{
+    memcpy_P(display.getBuffer(), reiner_shotgunv2,
+             sizeof(reiner_shotgunv2));
+
+
     display.display();
 }

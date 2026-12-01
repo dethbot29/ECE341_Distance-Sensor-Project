@@ -104,3 +104,22 @@ void update_display(const DistanceData& data)
 **
 **
 */
+
+
+
+
+
+  if (read_sensor(data))
+  {
+    Serial.print("Distance: ");
+    Serial.print(data.distanceCM);
+    Serial.println(" cm");
+  }
+
+
+  if (millis() - previousTime >= DISPLAY_REFRESH_RATE)
+  {
+    update_display(data);
+    previousTime = millis();
+  }
+}

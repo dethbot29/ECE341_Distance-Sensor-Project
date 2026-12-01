@@ -33,7 +33,7 @@ bool read_sensor(DistanceData &data)
     if (distance == 8190)
     {
         data.valid = false;
-        return false;
+        return true;
     }
 
     // store the data into DistanceDta struct

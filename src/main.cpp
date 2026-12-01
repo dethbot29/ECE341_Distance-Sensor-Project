@@ -55,16 +55,22 @@ void loop()
 
   static unsigned long previousTime = 0;
 
-  if (read_sensor(data))
-  {
-    Serial.print("Distance: ");
-    Serial.print(data.distanceCM);
-    Serial.println(" cm");
-  }
+  read_sensor(data);
 
   if (millis() - previousTime >= DISPLAY_REFRESH_RATE)
   {
-    update_display(data);
+    if (data.valid)
+    {
+      Serial.print("Distance: ");
+      Serial.print(data.distanceCM);
+      Serial.println(" cm");
+      update_display(data);
+    }
+
+    else
+    {
+      display_image();
+    }
     previousTime = millis();
   }
 }
