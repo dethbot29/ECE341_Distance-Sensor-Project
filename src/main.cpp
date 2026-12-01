@@ -69,7 +69,8 @@ void loop()
 
     else
     {
-      display_image();
+      //display_image();
+      display_out_of_range();
     }
     previousTime = millis();
   }

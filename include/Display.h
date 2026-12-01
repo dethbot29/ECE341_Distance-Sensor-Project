@@ -13,4 +13,6 @@ void update_display(const DistanceData& data);
 void failed_sensor_conn_display();
 
 void display_image();
+
+void display_out_of_range();
 #endif

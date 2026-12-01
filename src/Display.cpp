@@ -53,9 +53,17 @@ void failed_sensor_conn_display()
 
 void display_image()
 {
-    memcpy_P(display.getBuffer(), reiner_shotgunv2,
-             sizeof(reiner_shotgunv2));
+    memcpy_P(display.getBuffer(), image,
+             sizeof(image));
 
 
+    display.display();
+}
+
+void display_out_of_range()
+{
+    display.clearDisplay();
+    display.setCursor(0, 0);
+    display.print("Out of range!");
     display.display();
 }
