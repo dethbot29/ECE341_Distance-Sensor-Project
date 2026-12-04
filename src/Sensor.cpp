@@ -30,7 +30,7 @@ bool read_sensor(DistanceData &data)
     uint16_t distance = sensor.readRange();
 
     // check for a out of range error
-    if (distance == 8190)
+    if (distance == 8190 or distance >= 1300)
     {
         data.valid = false;
         return true;
